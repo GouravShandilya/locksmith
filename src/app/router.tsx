@@ -42,7 +42,10 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AppShell />,
-        children: [{ path: "payments", ...page(() => import("@/features/billing/PaymentsPage")) }],
+        children: [
+          { index: true, ...page(() => import("@/features/admin/DashboardPage")) },
+          { path: "payments", ...page(() => import("@/features/billing/PaymentsPage")) },
+        ],
       },
     ],
   },
