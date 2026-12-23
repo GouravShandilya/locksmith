@@ -9,6 +9,7 @@ const page = (load: () => Promise<{ default: ComponentType }>): Partial<RouteObj
 });
 
 export const router = createBrowserRouter([
+  { path: "/", ...page(() => import("@/features/landing")) },
   {
     element: <GuestOnly />,
     children: [],
