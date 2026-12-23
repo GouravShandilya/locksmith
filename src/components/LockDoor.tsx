@@ -3,7 +3,15 @@ import { phaseLabel } from "./lockPhase";
 import { cn } from "@/lib/cn";
 import type { LockPhase } from "@/api/lockSimulator";
 
-export function LockDoor({ number, phase, large }: { number: number; phase: LockPhase; large?: boolean }) {
+export function LockDoor({
+  number,
+  phase,
+  large,
+}: {
+  number: number;
+  phase: LockPhase;
+  large?: boolean;
+}) {
   const open = phase === "open";
   const failed = phase === "timeout";
 

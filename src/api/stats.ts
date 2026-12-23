@@ -13,7 +13,10 @@ export async function getDashboardStats() {
     const total = db.invoices
       .filter((inv) => inv.status === "paid" && new Date(inv.issuedAt).toDateString() === key)
       .reduce((sum, inv) => sum + inv.amount, 0);
-    return { label: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }), revenue: total };
+    return {
+      label: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      revenue: total,
+    };
   });
 
   const occupancy = db.buildings
@@ -32,7 +35,9 @@ export async function getDashboardStats() {
     totalUsers: db.users.filter((u) => u.role === "customer").length,
     activeSubscriptions: activeSubs.length,
     totalLockers: db.lockers.length,
-    occupancyRate: Math.round((db.lockers.filter((l) => l.subscriptionId).length / db.lockers.length) * 100),
+    occupancyRate: Math.round(
+      (db.lockers.filter((l) => l.subscriptionId).length / db.lockers.length) * 100,
+    ),
     monthlyRevenue: db.invoices
       .filter((i) => i.status === "paid" && new Date(i.issuedAt).getTime() > monthStart)
       .reduce((sum, i) => sum + i.amount, 0),
@@ -43,11 +48,17 @@ export async function getDashboardStats() {
   };
 }
 
-export async function listActivity(opts: { buildingId?: string; userId?: string; limit?: number } = {}) {
+export async function listActivity(
+  opts: { buildingId?: string; userId?: string; limit?: number } = {},
+) {
   await wait(200);
   const db = getDb();
   return db.activity
-    .filter((a) => (!opts.buildingId || a.buildingId === opts.buildingId) && (!opts.userId || a.userId === opts.userId))
+    .filter(
+      (a) =>
+        (!opts.buildingId || a.buildingId === opts.buildingId) &&
+        (!opts.userId || a.userId === opts.userId),
+    )
     .slice(0, opts.limit ?? 200)
     .map((a) => {
       const locker = db.lockers.find((l) => l.id === a.lockerId);

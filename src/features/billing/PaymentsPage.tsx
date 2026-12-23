@@ -5,7 +5,10 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { InvoiceTable } from "./InvoiceTable";
 
 export default function PaymentsPage() {
-  const { data, isLoading } = useQuery({ queryKey: ["invoices", "all"], queryFn: () => listInvoices() });
+  const { data, isLoading } = useQuery({
+    queryKey: ["invoices", "all"],
+    queryFn: () => listInvoices(),
+  });
 
   return (
     <>

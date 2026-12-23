@@ -43,7 +43,12 @@ function AddManagerModal({ open, onClose }: { open: boolean; onClose: () => void
       <form onSubmit={handleSubmit((v) => create.mutate(v))} className="space-y-4" noValidate>
         <Input label="Full name" error={errors.name?.message} {...register("name")} />
         <Input label="Email" type="email" error={errors.email?.message} {...register("email")} />
-        <Input label="Phone" placeholder="+91 98765 43210" error={errors.phone?.message} {...register("phone")} />
+        <Input
+          label="Phone"
+          placeholder="+91 98765 43210"
+          error={errors.phone?.message}
+          {...register("phone")}
+        />
         <Select label="Building (optional)" {...register("buildingId")}>
           <option value="">Assign later</option>
           {buildings.data?.map((b) => (
@@ -69,11 +74,15 @@ export default function ManagersPage() {
   const queryClient = useQueryClient();
   const [adding, setAdding] = useState(false);
   const [toDelete, setToDelete] = useState<Manager | null>(null);
-  const managers = useQuery({ queryKey: ["users", "manager"], queryFn: () => listUsers("manager") });
+  const managers = useQuery({
+    queryKey: ["users", "manager"],
+    queryFn: () => listUsers("manager"),
+  });
   const buildings = useQuery({ queryKey: ["buildings"], queryFn: listBuildings });
 
   const assign = useMutation({
-    mutationFn: ({ id, buildingId }: { id: string; buildingId: string }) => assignManager(id, buildingId || null),
+    mutationFn: ({ id, buildingId }: { id: string; buildingId: string }) =>
+      assignManager(id, buildingId || null),
     onSuccess: () => {
       queryClient.invalidateQueries();
       toast.success("Assignment updated");
@@ -127,7 +136,12 @@ export default function ManagersPage() {
       header: "",
       className: "text-right",
       cell: (m) => (
-        <Button variant="ghost" size="sm" aria-label="Remove manager" onClick={() => setToDelete(m)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          aria-label="Remove manager"
+          onClick={() => setToDelete(m)}
+        >
           <RiDeleteBinLine size={16} />
         </Button>
       ),

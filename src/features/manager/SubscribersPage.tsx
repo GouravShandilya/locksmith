@@ -40,11 +40,21 @@ const columns: Column<Subscriber>[] = [
     cell: (s) => (
       <span>
         {formatDate(s.endsAt)}
-        {s.status === "active" && <span className="text-muted"> · {daysUntil(s.endsAt)}d left</span>}
+        {s.status === "active" && (
+          <span className="text-muted"> · {daysUntil(s.endsAt)}d left</span>
+        )}
       </span>
     ),
   },
-  { key: "status", header: "Status", cell: (s) => <Badge tone={tone[s.status]} dot>{s.status}</Badge> },
+  {
+    key: "status",
+    header: "Status",
+    cell: (s) => (
+      <Badge tone={tone[s.status]} dot>
+        {s.status}
+      </Badge>
+    ),
+  },
 ];
 
 export default function SubscribersPage() {
@@ -68,7 +78,8 @@ export default function SubscribersPage() {
     );
   }
 
-  const count = (f: Filter) => (f === "all" ? data?.length : data?.filter((s) => s.status === f).length);
+  const count = (f: Filter) =>
+    f === "all" ? data?.length : data?.filter((s) => s.status === f).length;
   const rows = filter === "all" ? data : data?.filter((s) => s.status === filter);
 
   return (

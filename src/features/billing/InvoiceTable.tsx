@@ -23,12 +23,32 @@ export function InvoiceTable({
   const [selected, setSelected] = useState<Invoice | null>(null);
 
   const columns: Column<Invoice>[] = [
-    { key: "number", header: "Invoice", cell: (i) => <span className="font-medium">{i.number}</span> },
+    {
+      key: "number",
+      header: "Invoice",
+      cell: (i) => <span className="font-medium">{i.number}</span>,
+    },
     ...(showUser ? [{ key: "user", header: "Customer", cell: (i: Invoice) => i.userName }] : []),
-    { key: "desc", header: "Description", cell: (i) => <span className="text-muted">{i.description}</span> },
+    {
+      key: "desc",
+      header: "Description",
+      cell: (i) => <span className="text-muted">{i.description}</span>,
+    },
     { key: "date", header: "Date", cell: (i) => formatDate(i.issuedAt) },
-    { key: "amount", header: "Amount", cell: (i) => <span className="tabular-nums">{formatMoney(i.amount)}</span> },
-    { key: "status", header: "Status", cell: (i) => <Badge tone={tone[i.status]} dot>{i.status}</Badge> },
+    {
+      key: "amount",
+      header: "Amount",
+      cell: (i) => <span className="tabular-nums">{formatMoney(i.amount)}</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      cell: (i) => (
+        <Badge tone={tone[i.status]} dot>
+          {i.status}
+        </Badge>
+      ),
+    },
   ];
 
   return (

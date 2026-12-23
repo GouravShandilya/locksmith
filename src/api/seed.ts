@@ -42,8 +42,42 @@ function mulberry32(seed: number) {
 const DAY = 86_400_000;
 const daysAgo = (n: number) => new Date(Date.now() - n * DAY).toISOString();
 
-const firstNames = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Isha", "Vihaan", "Ananya", "Arjun", "Kiara", "Dev", "Naina", "Reyansh", "Tara", "Yash", "Sana", "Ishaan", "Pooja", "Neil", "Zoya"];
-const lastNames = ["Mehta", "Sharma", "Kapoor", "Iyer", "Nair", "Singh", "Verma", "Rao", "Gupta", "Joshi", "Khanna", "Bose"];
+const firstNames = [
+  "Aarav",
+  "Diya",
+  "Kabir",
+  "Meera",
+  "Rohan",
+  "Isha",
+  "Vihaan",
+  "Ananya",
+  "Arjun",
+  "Kiara",
+  "Dev",
+  "Naina",
+  "Reyansh",
+  "Tara",
+  "Yash",
+  "Sana",
+  "Ishaan",
+  "Pooja",
+  "Neil",
+  "Zoya",
+];
+const lastNames = [
+  "Mehta",
+  "Sharma",
+  "Kapoor",
+  "Iyer",
+  "Nair",
+  "Singh",
+  "Verma",
+  "Rao",
+  "Gupta",
+  "Joshi",
+  "Khanna",
+  "Bose",
+];
 
 const buildingSeeds: [string, string, string][] = [
   ["Orchid Tower", "12 MG Road", "Bengaluru"],
@@ -55,20 +89,92 @@ const buildingSeeds: [string, string, string][] = [
 ];
 
 export const plans: Plan[] = [
-  { id: "plan-small", name: "Compact", size: "small", durationDays: 30, price: 19, features: ["Small locker", "30 days access", "Unlimited opens", "Email receipts"] },
-  { id: "plan-medium", name: "Standard", size: "medium", durationDays: 30, price: 39, popular: true, features: ["Medium locker", "30 days access", "Unlimited opens", "One-time access codes", "Priority support"] },
-  { id: "plan-large", name: "Spacious", size: "large", durationDays: 30, price: 69, features: ["Large locker", "30 days access", "Unlimited opens", "One-time access codes", "Priority support"] },
-  { id: "plan-quarter", name: "Standard Quarterly", size: "medium", durationDays: 90, price: 99, features: ["Medium locker", "90 days access", "Save 15%", "One-time access codes", "Priority support"] },
+  {
+    id: "plan-small",
+    name: "Compact",
+    size: "small",
+    durationDays: 30,
+    price: 19,
+    features: ["Small locker", "30 days access", "Unlimited opens", "Email receipts"],
+  },
+  {
+    id: "plan-medium",
+    name: "Standard",
+    size: "medium",
+    durationDays: 30,
+    price: 39,
+    popular: true,
+    features: [
+      "Medium locker",
+      "30 days access",
+      "Unlimited opens",
+      "One-time access codes",
+      "Priority support",
+    ],
+  },
+  {
+    id: "plan-large",
+    name: "Spacious",
+    size: "large",
+    durationDays: 30,
+    price: 69,
+    features: [
+      "Large locker",
+      "30 days access",
+      "Unlimited opens",
+      "One-time access codes",
+      "Priority support",
+    ],
+  },
+  {
+    id: "plan-quarter",
+    name: "Standard Quarterly",
+    size: "medium",
+    durationDays: 90,
+    price: 99,
+    features: [
+      "Medium locker",
+      "90 days access",
+      "Save 15%",
+      "One-time access codes",
+      "Priority support",
+    ],
+  },
 ];
 
 export function buildSeed(): Database {
   const rand = mulberry32(42);
-  const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)] as T;
+  const pick = <T>(list: T[]) => list[Math.floor(rand() * list.length)] as T;
 
   const users: User[] = [
-    { id: DEMO_IDS.admin, name: "Riya Kapoor", email: "admin@locksmith.dev", phone: "+91 98100 00001", role: "admin", status: "active", createdAt: daysAgo(400) },
-    { id: DEMO_IDS.manager, name: "Sameer Iyer", email: "manager@locksmith.dev", phone: "+91 98100 00002", role: "manager", status: "active", createdAt: daysAgo(300), buildingId: "b-1" },
-    { id: DEMO_IDS.customer, name: "Aarav Mehta", email: "customer@locksmith.dev", phone: "+91 98100 00003", role: "customer", status: "active", createdAt: daysAgo(120) },
+    {
+      id: DEMO_IDS.admin,
+      name: "Riya Kapoor",
+      email: "admin@locksmith.dev",
+      phone: "+91 98100 00001",
+      role: "admin",
+      status: "active",
+      createdAt: daysAgo(400),
+    },
+    {
+      id: DEMO_IDS.manager,
+      name: "Sameer Iyer",
+      email: "manager@locksmith.dev",
+      phone: "+91 98100 00002",
+      role: "manager",
+      status: "active",
+      createdAt: daysAgo(300),
+      buildingId: "b-1",
+    },
+    {
+      id: DEMO_IDS.customer,
+      name: "Aarav Mehta",
+      email: "customer@locksmith.dev",
+      phone: "+91 98100 00003",
+      role: "customer",
+      status: "active",
+      createdAt: daysAgo(120),
+    },
   ];
 
   const buildings: Building[] = buildingSeeds.map(([name, address, city], i) => ({
@@ -175,14 +281,21 @@ export function buildSeed(): Database {
 
   const fits = (size: LockerSize) => plans.find((p) => p.size === size)!;
   const free = (buildingId: string, size?: LockerSize) =>
-    lockers.find((l) => l.buildingId === buildingId && !l.subscriptionId && (!size || l.size === size));
+    lockers.find(
+      (l) => l.buildingId === buildingId && !l.subscriptionId && (!size || l.size === size),
+    );
 
   // the demo customer gets two lockers in different buildings
   const demoA = free("b-1", "medium")!;
   subscribe(DEMO_IDS.customer, demoA, plans[1]!, 9);
   const demoB = free("b-2", "small")!;
   subscribe(DEMO_IDS.customer, demoB, plans[0]!, 4);
-  subscribe(DEMO_IDS.customer, lockers.find((l) => l.buildingId === "b-3" && l.size === "large")!, plans[2]!, 62);
+  subscribe(
+    DEMO_IDS.customer,
+    lockers.find((l) => l.buildingId === "b-3" && l.size === "large")!,
+    plans[2]!,
+    62,
+  );
 
   users
     .filter((u) => u.role === "customer" && u.id !== DEMO_IDS.customer)
@@ -200,7 +313,14 @@ export function buildSeed(): Database {
     });
 
   const activity: Activity[] = [];
-  const actions: ActivityAction[] = ["opened", "locked", "opened", "locked", "code_generated", "failed"];
+  const actions: ActivityAction[] = [
+    "opened",
+    "locked",
+    "opened",
+    "locked",
+    "code_generated",
+    "failed",
+  ];
   const active = subscriptions.filter((s) => s.status === "active");
   for (let i = 0; i < 90; i++) {
     const sub = pick(active);
@@ -217,4 +337,3 @@ export function buildSeed(): Database {
 
   return { users, buildings, plans, devices, lockers, subscriptions, invoices, activity };
 }
-

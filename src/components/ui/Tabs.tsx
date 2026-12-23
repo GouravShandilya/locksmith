@@ -8,7 +8,10 @@ interface TabsProps<T extends string> {
 
 export function Tabs<T extends string>({ value, onChange, options }: TabsProps<T>) {
   return (
-    <div className="inline-flex gap-1 rounded-xl border border-line bg-surface-2 p-1" role="tablist">
+    <div
+      className="inline-flex gap-1 rounded-xl border border-line bg-surface-2 p-1"
+      role="tablist"
+    >
       {options.map((o) => (
         <button
           key={o.value}

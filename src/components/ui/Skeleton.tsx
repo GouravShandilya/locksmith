@@ -14,7 +14,13 @@ export function TableSkeleton({ rows = 6 }: { rows?: number }) {
   );
 }
 
-export function CardGridSkeleton({ count = 6, height = "h-48" }: { count?: number; height?: string }) {
+export function CardGridSkeleton({
+  count = 6,
+  height = "h-48",
+}: {
+  count?: number;
+  height?: string;
+}) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: count }, (_, i) => (

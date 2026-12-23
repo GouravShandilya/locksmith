@@ -7,7 +7,13 @@ import { activityMeta } from "./activity";
 
 type Entry = Awaited<ReturnType<typeof listActivity>>[number];
 
-export function ActivityFeed({ entries, loading }: { entries: Entry[] | undefined; loading: boolean }) {
+export function ActivityFeed({
+  entries,
+  loading,
+}: {
+  entries: Entry[] | undefined;
+  loading: boolean;
+}) {
   if (loading || !entries) {
     return (
       <div className="space-y-3 p-5">

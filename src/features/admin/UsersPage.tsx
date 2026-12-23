@@ -25,7 +25,11 @@ const columns: Column<Customer>[] = [
     ),
   },
   { key: "phone", header: "Phone", cell: (u) => u.phone },
-  { key: "lockers", header: "Active lockers", cell: (u) => <span className="tabular-nums">{u.activeLockers}</span> },
+  {
+    key: "lockers",
+    header: "Active lockers",
+    cell: (u) => <span className="tabular-nums">{u.activeLockers}</span>,
+  },
   { key: "joined", header: "Joined", cell: (u) => formatDate(u.createdAt) },
   {
     key: "status",
@@ -40,7 +44,10 @@ const columns: Column<Customer>[] = [
 
 export default function UsersPage() {
   const navigate = useNavigate();
-  const { data, isLoading } = useQuery({ queryKey: ["users", "customer"], queryFn: () => listUsers("customer") });
+  const { data, isLoading } = useQuery({
+    queryKey: ["users", "customer"],
+    queryFn: () => listUsers("customer"),
+  });
 
   return (
     <>

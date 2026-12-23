@@ -43,8 +43,17 @@ function AddDeviceModal({ open, onClose }: { open: boolean; onClose: () => void 
 
   return (
     <Modal open={open} title="Register locker bank" onClose={onClose}>
-      <form onSubmit={handleSubmit((v) => create.mutate(v as DeviceInput))} className="space-y-4" noValidate>
-        <Input label="Label" placeholder="Lobby bank A" error={errors.label?.message} {...register("label")} />
+      <form
+        onSubmit={handleSubmit((v) => create.mutate(v as DeviceInput))}
+        className="space-y-4"
+        noValidate
+      >
+        <Input
+          label="Label"
+          placeholder="Lobby bank A"
+          error={errors.label?.message}
+          {...register("label")}
+        />
         <Select label="Building" error={errors.buildingId?.message} {...register("buildingId")}>
           <option value="">Select a building</option>
           {buildings.data?.map((b) => (
@@ -59,7 +68,12 @@ function AddDeviceModal({ open, onClose }: { open: boolean; onClose: () => void 
             <option value="ble">BLE</option>
             <option value="serial">Serial</option>
           </Select>
-          <Input label="Number of lockers" type="number" error={errors.lockerCount?.message} {...register("lockerCount")} />
+          <Input
+            label="Number of lockers"
+            type="number"
+            error={errors.lockerCount?.message}
+            {...register("lockerCount")}
+          />
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="ghost" onClick={onClose}>
@@ -97,7 +111,15 @@ export default function DevicesPage() {
   const columns: Column<DeviceWithMeta>[] = [
     { key: "label", header: "Device", cell: (d) => <span className="font-medium">{d.label}</span> },
     { key: "building", header: "Building", cell: (d) => d.buildingName },
-    { key: "status", header: "Status", cell: (d) => <Badge tone={deviceTone[d.status]} dot>{d.status}</Badge> },
+    {
+      key: "status",
+      header: "Status",
+      cell: (d) => (
+        <Badge tone={deviceTone[d.status]} dot>
+          {d.status}
+        </Badge>
+      ),
+    },
     {
       key: "lockers",
       header: "Occupied",
@@ -107,7 +129,11 @@ export default function DevicesPage() {
         </span>
       ),
     },
-    { key: "protocol", header: "Protocol", cell: (d) => <span className="uppercase text-muted">{d.protocol}</span> },
+    {
+      key: "protocol",
+      header: "Protocol",
+      cell: (d) => <span className="uppercase text-muted">{d.protocol}</span>,
+    },
     { key: "created", header: "Registered", cell: (d) => formatDate(d.createdAt) },
     {
       key: "actions",

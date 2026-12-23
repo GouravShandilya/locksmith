@@ -42,8 +42,15 @@ function BuildingCard({ building }: { building: BuildingWithStats }) {
       </div>
 
       <div className="mt-5 flex-1" />
-      <Link to={`/app/buildings/${building.id}/plans`} className={inactive ? "pointer-events-none" : ""}>
-        <Button className="w-full" variant="secondary" disabled={inactive || building.freeLockers === 0}>
+      <Link
+        to={`/app/buildings/${building.id}/plans`}
+        className={inactive ? "pointer-events-none" : ""}
+      >
+        <Button
+          className="w-full"
+          variant="secondary"
+          disabled={inactive || building.freeLockers === 0}
+        >
           View plans
         </Button>
       </Link>

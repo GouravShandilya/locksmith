@@ -3,7 +3,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiAddLine, RiDeleteBinLine } from "@remixicon/react";
-import { createBuilding, deleteBuilding, listBuildings, updateBuilding, type BuildingWithStats } from "@/api/buildings";
+import {
+  createBuilding,
+  deleteBuilding,
+  listBuildings,
+  updateBuilding,
+  type BuildingWithStats,
+} from "@/api/buildings";
 import { listUsers } from "@/api/users";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -18,7 +24,10 @@ import { buildingSchema, type BuildingInput } from "@/types/schemas";
 
 function AddBuildingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const queryClient = useQueryClient();
-  const managers = useQuery({ queryKey: ["users", "manager"], queryFn: () => listUsers("manager") });
+  const managers = useQuery({
+    queryKey: ["users", "manager"],
+    queryFn: () => listUsers("manager"),
+  });
   const {
     register,
     handleSubmit,
@@ -40,9 +49,24 @@ function AddBuildingModal({ open, onClose }: { open: boolean; onClose: () => voi
   return (
     <Modal open={open} title="Add building" onClose={onClose}>
       <form onSubmit={handleSubmit((v) => create.mutate(v))} className="space-y-4" noValidate>
-        <Input label="Name" placeholder="Orchid Tower" error={errors.name?.message} {...register("name")} />
-        <Input label="Address" placeholder="12 MG Road" error={errors.address?.message} {...register("address")} />
-        <Input label="City" placeholder="Bengaluru" error={errors.city?.message} {...register("city")} />
+        <Input
+          label="Name"
+          placeholder="Orchid Tower"
+          error={errors.name?.message}
+          {...register("name")}
+        />
+        <Input
+          label="Address"
+          placeholder="12 MG Road"
+          error={errors.address?.message}
+          {...register("address")}
+        />
+        <Input
+          label="City"
+          placeholder="Bengaluru"
+          error={errors.city?.message}
+          {...register("city")}
+        />
         <Select label="Manager (optional)" {...register("managerId")}>
           <option value="">Unassigned</option>
           {managers.data?.map((m) => (
@@ -102,7 +126,11 @@ export default function BuildingsAdminPage() {
         </div>
       ),
     },
-    { key: "manager", header: "Manager", cell: (b) => b.managerName ?? <span className="text-muted">Unassigned</span> },
+    {
+      key: "manager",
+      header: "Manager",
+      cell: (b) => b.managerName ?? <span className="text-muted">Unassigned</span>,
+    },
     {
       key: "lockers",
       header: "Free / total",
@@ -129,7 +157,12 @@ export default function BuildingsAdminPage() {
       header: "",
       className: "text-right",
       cell: (b) => (
-        <Button variant="ghost" size="sm" aria-label="Delete building" onClick={() => setToDelete(b)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          aria-label="Delete building"
+          onClick={() => setToDelete(b)}
+        >
           <RiDeleteBinLine size={16} />
         </Button>
       ),

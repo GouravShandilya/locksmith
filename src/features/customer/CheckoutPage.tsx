@@ -34,7 +34,10 @@ export default function CheckoutPage() {
   const queryClient = useQueryClient();
 
   const plan = useQuery({ queryKey: ["plan", planId], queryFn: () => getPlan(planId) });
-  const building = useQuery({ queryKey: ["building", buildingId], queryFn: () => getBuilding(buildingId) });
+  const building = useQuery({
+    queryKey: ["building", buildingId],
+    queryFn: () => getBuilding(buildingId),
+  });
 
   const {
     register,
@@ -60,18 +63,28 @@ export default function CheckoutPage() {
       >
         <RiArrowLeftLine size={16} /> Back to plans
       </Link>
-      <PageHeader title="Checkout" description="This is a demo, no card is charged. Use any 16 digits." />
+      <PageHeader
+        title="Checkout"
+        description="This is a demo, no card is charged. Use any 16 digits."
+      />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <Card className="p-6">
           <form onSubmit={handleSubmit(() => pay.mutate())} className="space-y-4" noValidate>
-            <Input label="Name on card" placeholder="Aarav Mehta" error={errors.cardName?.message} {...register("cardName")} />
+            <Input
+              label="Name on card"
+              placeholder="Aarav Mehta"
+              error={errors.cardName?.message}
+              {...register("cardName")}
+            />
             <Input
               label="Card number"
               inputMode="numeric"
               placeholder="4242 4242 4242 4242"
               error={errors.cardNumber?.message}
-              {...register("cardNumber", { onChange: (e) => (e.target.value = formatCard(e.target.value)) })}
+              {...register("cardNumber", {
+                onChange: (e) => (e.target.value = formatCard(e.target.value)),
+              })}
             />
             <div className="grid grid-cols-2 gap-4">
               <Input
@@ -79,9 +92,17 @@ export default function CheckoutPage() {
                 inputMode="numeric"
                 placeholder="MM/YY"
                 error={errors.expiry?.message}
-                {...register("expiry", { onChange: (e) => (e.target.value = formatExpiry(e.target.value)) })}
+                {...register("expiry", {
+                  onChange: (e) => (e.target.value = formatExpiry(e.target.value)),
+                })}
               />
-              <Input label="CVC" inputMode="numeric" placeholder="123" error={errors.cvc?.message} {...register("cvc")} />
+              <Input
+                label="CVC"
+                inputMode="numeric"
+                placeholder="123"
+                error={errors.cvc?.message}
+                {...register("cvc")}
+              />
             </div>
             <Button type="submit" className="mt-2 h-11 w-full" loading={pay.isPending}>
               <RiLockPasswordLine size={16} />
@@ -119,8 +140,8 @@ export default function CheckoutPage() {
             </dl>
           )}
           <p className="mt-4 flex items-center gap-1.5 text-xs text-muted">
-            <RiCheckboxCircleFill size={14} className="text-success" />
-            A free locker is assigned as soon as you pay.
+            <RiCheckboxCircleFill size={14} className="text-success" />A free locker is assigned as
+            soon as you pay.
           </p>
         </Card>
       </div>

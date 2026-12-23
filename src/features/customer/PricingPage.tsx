@@ -13,12 +13,18 @@ import { formatMoney } from "@/lib/format";
 
 export default function PricingPage() {
   const { buildingId = "" } = useParams();
-  const building = useQuery({ queryKey: ["building", buildingId], queryFn: () => getBuilding(buildingId) });
+  const building = useQuery({
+    queryKey: ["building", buildingId],
+    queryFn: () => getBuilding(buildingId),
+  });
   const plans = useQuery({ queryKey: ["plans"], queryFn: listPlans });
 
   return (
     <>
-      <Link to="/app" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+      <Link
+        to="/app"
+        className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+      >
         <RiArrowLeftLine size={16} /> All buildings
       </Link>
       <PageHeader
@@ -33,7 +39,10 @@ export default function PricingPage() {
           {plans.data.map((plan) => (
             <Card
               key={plan.id}
-              className={cn("relative flex flex-col p-5", plan.popular && "border-accent ring-1 ring-accent/40")}
+              className={cn(
+                "relative flex flex-col p-5",
+                plan.popular && "border-accent ring-1 ring-accent/40",
+              )}
             >
               {plan.popular && (
                 <span className="absolute right-4 top-4">
@@ -43,7 +52,9 @@ export default function PricingPage() {
               <h3 className="font-semibold">{plan.name}</h3>
               <p className="mt-0.5 text-[13px] capitalize text-muted">{plan.size} locker</p>
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-4xl font-semibold tabular-nums">{formatMoney(plan.price)}</span>
+                <span className="text-4xl font-semibold tabular-nums">
+                  {formatMoney(plan.price)}
+                </span>
                 <span className="text-sm text-muted">/ {plan.durationDays} days</span>
               </div>
               <ul className="mt-5 flex-1 space-y-2.5 text-sm">

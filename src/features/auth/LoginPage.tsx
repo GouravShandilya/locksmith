@@ -14,9 +14,24 @@ import { loginSchema, type LoginInput } from "@/types/schemas";
 import type { Role } from "@/types/domain";
 
 const demoRoles: { role: Role; title: string; text: string; icon: React.ReactNode }[] = [
-  { role: "customer", title: "Customer", text: "Rent and open lockers", icon: <RiUser3Line size={18} /> },
-  { role: "manager", title: "Manager", text: "Subscribers and activity", icon: <RiBuilding2Line size={18} /> },
-  { role: "admin", title: "Admin", text: "Dashboard and devices", icon: <RiShieldUserLine size={18} /> },
+  {
+    role: "customer",
+    title: "Customer",
+    text: "Rent and open lockers",
+    icon: <RiUser3Line size={18} />,
+  },
+  {
+    role: "manager",
+    title: "Manager",
+    text: "Subscribers and activity",
+    icon: <RiBuilding2Line size={18} />,
+  },
+  {
+    role: "admin",
+    title: "Admin",
+    text: "Dashboard and devices",
+    icon: <RiShieldUserLine size={18} />,
+  },
 ];
 
 export default function LoginPage() {

@@ -22,10 +22,19 @@ export const router = createBrowserRouter([
         element: <AppShell />,
         children: [
           { index: true, ...page(() => import("@/features/customer/BuildingsPage")) },
-          { path: "buildings/:buildingId/plans", ...page(() => import("@/features/customer/PricingPage")) },
-          { path: "checkout/:buildingId/:planId", ...page(() => import("@/features/customer/CheckoutPage")) },
+          {
+            path: "buildings/:buildingId/plans",
+            ...page(() => import("@/features/customer/PricingPage")),
+          },
+          {
+            path: "checkout/:buildingId/:planId",
+            ...page(() => import("@/features/customer/CheckoutPage")),
+          },
           { path: "lockers", ...page(() => import("@/features/customer/MyLockersPage")) },
-          { path: "lockers/:lockerId", ...page(() => import("@/features/customer/LockerControlPage")) },
+          {
+            path: "lockers/:lockerId",
+            ...page(() => import("@/features/customer/LockerControlPage")),
+          },
           { path: "invoices", ...page(() => import("@/features/billing/InvoicesPage")) },
         ],
       },

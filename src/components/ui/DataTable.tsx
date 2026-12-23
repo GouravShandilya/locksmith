@@ -59,7 +59,10 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
           {searchable ? (
             <div className="relative w-full max-w-xs">
-              <RiSearchLine size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+              <RiSearchLine
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+              />
               <input
                 value={query}
                 onChange={(e) => {

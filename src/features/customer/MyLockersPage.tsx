@@ -21,7 +21,10 @@ function LockerCard({ sub }: { sub: Sub }) {
 
   return (
     <Card className="flex gap-5 p-5">
-      <LockDoor number={sub.locker.number} phase={sub.locker.state === "open" && phase === "idle" ? "open" : phase} />
+      <LockDoor
+        number={sub.locker.number}
+        phase={sub.locker.state === "open" && phase === "idle" ? "open" : phase}
+      />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">

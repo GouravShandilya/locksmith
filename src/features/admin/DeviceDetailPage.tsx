@@ -36,7 +36,10 @@ function LockerTile({ locker }: { locker: LockerRow }) {
     <button
       onClick={open}
       title={locker.ownerName ? `Rented by ${locker.ownerName}` : "Free, click to test the door"}
-      className={cn("flex cursor-pointer flex-col items-center gap-2 rounded-xl p-2 transition hover:bg-surface-2", !locker.subscriptionId && "opacity-60")}
+      className={cn(
+        "flex cursor-pointer flex-col items-center gap-2 rounded-xl p-2 transition hover:bg-surface-2",
+        !locker.subscriptionId && "opacity-60",
+      )}
     >
       <LockDoor number={locker.number} phase={shown} />
       <span className="max-w-20 truncate text-[11px] text-muted">{locker.ownerName ?? "Free"}</span>
@@ -47,7 +50,10 @@ function LockerTile({ locker }: { locker: LockerRow }) {
 export default function DeviceDetailPage() {
   const { deviceId = "" } = useParams();
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["device", deviceId], queryFn: () => getDevice(deviceId) });
+  const { data, isLoading } = useQuery({
+    queryKey: ["device", deviceId],
+    queryFn: () => getDevice(deviceId),
+  });
 
   const setStatus = useMutation({
     mutationFn: (status: DeviceStatus) => setDeviceStatus(deviceId, status),
@@ -62,7 +68,10 @@ export default function DeviceDetailPage() {
 
   return (
     <>
-      <Link to="/admin/lockers" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+      <Link
+        to="/admin/lockers"
+        className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+      >
         <RiArrowLeftLine size={16} /> All lockers
       </Link>
       <PageHeader
@@ -73,7 +82,11 @@ export default function DeviceDetailPage() {
             <Badge tone={deviceTone[device.status]} dot>
               {device.status}
             </Badge>
-            <Select value={device.status} onChange={(e) => setStatus.mutate(e.target.value as DeviceStatus)} className="h-9 w-32">
+            <Select
+              value={device.status}
+              onChange={(e) => setStatus.mutate(e.target.value as DeviceStatus)}
+              className="h-9 w-32"
+            >
               <option value="online">Online</option>
               <option value="offline">Offline</option>
               <option value="inactive">Inactive</option>

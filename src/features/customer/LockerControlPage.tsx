@@ -78,7 +78,10 @@ export default function LockerControlPage() {
 
   return (
     <>
-      <Link to="/app/lockers" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+      <Link
+        to="/app/lockers"
+        className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+      >
         <RiArrowLeftLine size={16} /> My lockers
       </Link>
 
@@ -118,7 +121,9 @@ export default function LockerControlPage() {
               </div>
               <div>
                 <dt className="text-muted">Expires</dt>
-                <dd className="mt-0.5 font-medium">{subscription ? formatDate(subscription.endsAt) : "-"}</dd>
+                <dd className="mt-0.5 font-medium">
+                  {subscription ? formatDate(subscription.endsAt) : "-"}
+                </dd>
               </div>
             </dl>
             {subscription && (

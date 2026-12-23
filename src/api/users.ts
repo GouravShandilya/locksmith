@@ -10,7 +10,8 @@ export async function listUsers(role: User["role"]) {
     .map((u) => ({
       ...u,
       buildingName: db.buildings.find((b) => b.id === u.buildingId)?.name,
-      activeLockers: db.subscriptions.filter((s) => s.userId === u.id && s.status === "active").length,
+      activeLockers: db.subscriptions.filter((s) => s.userId === u.id && s.status === "active")
+        .length,
     }));
 }
 

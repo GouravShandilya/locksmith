@@ -43,7 +43,10 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, FieldProp
 export function Select({ label, error, hint, className, children, ...rest }: SelectProps) {
   return (
     <Field label={label} error={error} hint={hint}>
-      <select className={cn(field, "cursor-pointer", error && "border-danger", className)} {...rest}>
+      <select
+        className={cn(field, "cursor-pointer", error && "border-danger", className)}
+        {...rest}
+      >
         {children}
       </select>
     </Field>

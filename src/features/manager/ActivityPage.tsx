@@ -15,7 +15,11 @@ type Filter = "all" | "opened" | "failed" | "code_generated";
 
 const columns: Column<Entry>[] = [
   { key: "when", header: "When", cell: (a) => formatDateTime(a.at) },
-  { key: "user", header: "Resident", cell: (a) => <span className="font-medium">{a.userName}</span> },
+  {
+    key: "user",
+    header: "Resident",
+    cell: (a) => <span className="font-medium">{a.userName}</span>,
+  },
   { key: "locker", header: "Locker", cell: (a) => `#${a.lockerNumber}` },
   {
     key: "action",

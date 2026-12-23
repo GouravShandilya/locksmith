@@ -14,10 +14,14 @@ import { activityMeta } from "../activity/activity";
 export default function UserDetailPage() {
   const { userId = "" } = useParams();
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["user", userId], queryFn: () => getUserDetail(userId) });
+  const { data, isLoading } = useQuery({
+    queryKey: ["user", userId],
+    queryFn: () => getUserDetail(userId),
+  });
 
   const toggle = useMutation({
-    mutationFn: () => setUserStatus(userId, data!.user.status === "active" ? "suspended" : "active"),
+    mutationFn: () =>
+      setUserStatus(userId, data!.user.status === "active" ? "suspended" : "active"),
     onSuccess: () => {
       queryClient.invalidateQueries();
       toast.success("User updated");
@@ -30,7 +34,10 @@ export default function UserDetailPage() {
 
   return (
     <>
-      <Link to="/admin/users" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+      <Link
+        to="/admin/users"
+        className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+      >
         <RiArrowLeftLine size={16} /> All users
       </Link>
 
@@ -53,7 +60,11 @@ export default function UserDetailPage() {
             <span>Joined {formatDate(user.createdAt)}</span>
           </div>
         </div>
-        <Button variant={suspended ? "primary" : "danger"} loading={toggle.isPending} onClick={() => toggle.mutate()}>
+        <Button
+          variant={suspended ? "primary" : "danger"}
+          loading={toggle.isPending}
+          onClick={() => toggle.mutate()}
+        >
           {suspended ? "Reactivate" : "Suspend"}
         </Button>
       </Card>
@@ -66,7 +77,10 @@ export default function UserDetailPage() {
           ) : (
             <ul className="divide-y divide-line">
               {subscriptions.map((s) => (
-                <li key={s.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                <li
+                  key={s.id}
+                  className="flex items-center justify-between gap-3 px-5 py-3 text-sm"
+                >
                   <div>
                     <div className="font-medium">
                       {s.buildingName}, locker {s.lockerNumber}
