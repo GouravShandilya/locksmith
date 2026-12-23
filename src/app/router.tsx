@@ -26,6 +26,7 @@ export const router = createBrowserRouter([
           { path: "checkout/:buildingId/:planId", ...page(() => import("@/features/customer/CheckoutPage")) },
           { path: "lockers", ...page(() => import("@/features/customer/MyLockersPage")) },
           { path: "lockers/:lockerId", ...page(() => import("@/features/customer/LockerControlPage")) },
+          { path: "invoices", ...page(() => import("@/features/billing/InvoicesPage")) },
         ],
       },
     ],
@@ -38,7 +39,12 @@ export const router = createBrowserRouter([
   {
     path: "/admin",
     element: <RequireRole role="admin" />,
-    children: [{ element: <AppShell />, children: [] }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [{ path: "payments", ...page(() => import("@/features/billing/PaymentsPage")) }],
+      },
+    ],
   },
   { path: "*", ...page(() => import("@/pages/NotFound")) },
 ]);
