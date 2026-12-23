@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiBuilding2Line, RiShieldUserLine, RiUser3Line } from "@remixicon/react";
 import { login, loginAsDemo } from "@/api/auth";
+import { resetDb } from "@/api/db";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Logo } from "@/components/Logo";
@@ -109,6 +110,16 @@ export default function LoginPage() {
             </Button>
           </form>
         </div>
+
+        <button
+          onClick={() => {
+            resetDb();
+            toast.info("Demo data reset");
+          }}
+          className="mx-auto mt-5 block cursor-pointer text-xs text-muted hover:text-fg"
+        >
+          Reset demo data
+        </button>
       </div>
     </div>
   );
