@@ -1,0 +1,32 @@
+import type { ComponentType } from "react";
+import { createBrowserRouter, type RouteObject } from "react-router-dom";
+import AppShell from "@/layouts/AppShell";
+import { GuestOnly, RequireRole } from "./guards";
+
+// every page is code split, pages just need a default export
+const page = (load: () => Promise<{ default: ComponentType }>): Partial<RouteObject> => ({
+  lazy: async () => ({ Component: (await load()).default }),
+});
+
+export const router = createBrowserRouter([
+  {
+    element: <GuestOnly />,
+    children: [],
+  },
+  {
+    path: "/app",
+    element: <RequireRole role="customer" />,
+    children: [{ element: <AppShell />, children: [] }],
+  },
+  {
+    path: "/manager",
+    element: <RequireRole role="manager" />,
+    children: [{ element: <AppShell />, children: [] }],
+  },
+  {
+    path: "/admin",
+    element: <RequireRole role="admin" />,
+    children: [{ element: <AppShell />, children: [] }],
+  },
+  { path: "*", ...page(() => import("@/pages/NotFound")) },
+]);
