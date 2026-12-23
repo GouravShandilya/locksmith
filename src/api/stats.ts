@@ -21,7 +21,7 @@ export async function getDashboardStats() {
     .map((b) => {
       const lockers = db.lockers.filter((l) => l.buildingId === b.id);
       return {
-        name: b.name,
+        name: b.name.split(" ")[0]!,
         occupied: lockers.filter((l) => l.subscriptionId).length,
         free: lockers.filter((l) => !l.subscriptionId).length,
       };

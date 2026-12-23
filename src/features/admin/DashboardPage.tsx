@@ -89,7 +89,7 @@ export default function DashboardPage() {
               <ResponsiveContainer>
                 <BarChart data={s.occupancy}>
                   <CartesianGrid vertical={false} stroke="var(--border)" />
-                  <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "var(--muted)", fontSize: 11 }} />
+                  <XAxis dataKey="name" tickLine={false} axisLine={false} interval={0} tick={{ fill: "var(--muted)", fontSize: 10 }} />
                   <YAxis tickLine={false} axisLine={false} width={30} tick={{ fill: "var(--muted)", fontSize: 12 }} />
                   <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--surface-2)" }} />
                   <Bar dataKey="occupied" stackId="a" fill="var(--accent)" radius={[0, 0, 4, 4]} />
