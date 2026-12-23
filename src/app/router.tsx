@@ -12,7 +12,7 @@ export const router = createBrowserRouter([
   { path: "/", ...page(() => import("@/features/landing")) },
   {
     element: <GuestOnly />,
-    children: [],
+    children: [{ path: "/login", ...page(() => import("@/features/auth")) }],
   },
   {
     path: "/app",
