@@ -84,3 +84,20 @@ export async function setDeviceStatus(id: string, status: Device["status"]) {
   device.status = status;
   persist();
 }
+
+export async function getLockerDetail(lockerId: string) {
+  await wait(150);
+  const db = getDb();
+  const locker = db.lockers.find((l) => l.id === lockerId);
+  if (!locker) throw new ApiError("Locker not found");
+  const sub = db.subscriptions.find((s) => s.id === locker.subscriptionId);
+  const device = db.devices.find((d) => d.id === locker.deviceId)!;
+  return {
+    locker,
+    device,
+    subscription: sub,
+    plan: db.plans.find((p) => p.id === sub?.planId),
+    buildingName: db.buildings.find((b) => b.id === locker.buildingId)?.name ?? "",
+    activity: db.activity.filter((a) => a.lockerId === lockerId).slice(0, 10),
+  };
+}

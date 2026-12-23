@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
           { path: "buildings/:buildingId/plans", ...page(() => import("@/features/customer/PricingPage")) },
           { path: "checkout/:buildingId/:planId", ...page(() => import("@/features/customer/CheckoutPage")) },
           { path: "lockers", ...page(() => import("@/features/customer/MyLockersPage")) },
+          { path: "lockers/:lockerId", ...page(() => import("@/features/customer/LockerControlPage")) },
         ],
       },
     ],
