@@ -185,14 +185,18 @@ export function buildSeed(): Database {
   subscribe(DEMO_IDS.customer, lockers.find((l) => l.buildingId === "b-3" && l.size === "large")!, plans[2]!, 62);
 
   users
-    .filter((u) => u.role === "customer" && u.id.startsWith("u-") && u.id !== DEMO_IDS.customer)
+    .filter((u) => u.role === "customer" && u.id !== DEMO_IDS.customer)
     .forEach((u, i) => {
-      if (i % 4 === 3) return;
-      const building = buildings[i % 5]!;
-      const size = pick(sizes);
-      const locker = free(building.id, size);
-      if (!locker) return;
-      subscribe(u.id, locker, fits(size), Math.floor(rand() * 50) + 1);
+      if (i % 5 === 4) return;
+      // most people rent once, a few rent a second locker in another building
+      const rentals = i % 3 === 0 ? 2 : 1;
+      for (let r = 0; r < rentals; r++) {
+        const building = buildings[(i + r * 2) % 5]!;
+        const size = pick(sizes);
+        const locker = free(building.id, size);
+        if (!locker) continue;
+        subscribe(u.id, locker, fits(size), Math.floor(rand() * 34) + 1);
+      }
     });
 
   const activity: Activity[] = [];
