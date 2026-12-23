@@ -34,7 +34,15 @@ export const router = createBrowserRouter([
   {
     path: "/manager",
     element: <RequireRole role="manager" />,
-    children: [{ element: <AppShell />, children: [] }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { index: true, ...page(() => import("@/features/manager/SubscribersPage")) },
+          { path: "activity", ...page(() => import("@/features/manager/ActivityPage")) },
+        ],
+      },
+    ],
   },
   {
     path: "/admin",
