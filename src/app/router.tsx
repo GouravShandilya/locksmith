@@ -48,6 +48,8 @@ export const router = createBrowserRouter([
           { path: "managers", ...page(() => import("@/features/admin/ManagersPage")) },
           { path: "lockers", ...page(() => import("@/features/admin/DevicesPage")) },
           { path: "lockers/:deviceId", ...page(() => import("@/features/admin/DeviceDetailPage")) },
+          { path: "users", ...page(() => import("@/features/admin/UsersPage")) },
+          { path: "users/:userId", ...page(() => import("@/features/admin/UserDetailPage")) },
           { path: "payments", ...page(() => import("@/features/billing/PaymentsPage")) },
         ],
       },
