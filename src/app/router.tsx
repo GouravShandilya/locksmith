@@ -1,10 +1,10 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter, type RouteObject } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import AppShell from "@/layouts/AppShell";
 import { GuestOnly, RequireRole } from "./guards";
 
 // every page is code split, pages just need a default export
-const page = (load: () => Promise<{ default: ComponentType }>): Partial<RouteObject> => ({
+const page = (load: () => Promise<{ default: ComponentType }>) => ({
   lazy: async () => ({ Component: (await load()).default }),
 });
 
@@ -17,7 +17,15 @@ export const router = createBrowserRouter([
   {
     path: "/app",
     element: <RequireRole role="customer" />,
-    children: [{ element: <AppShell />, children: [] }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { index: true, ...page(() => import("@/features/customer/BuildingsPage")) },
+          { path: "buildings/:buildingId/plans", ...page(() => import("@/features/customer/PricingPage")) },
+        ],
+      },
+    ],
   },
   {
     path: "/manager",
