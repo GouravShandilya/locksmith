@@ -44,6 +44,7 @@ export const router = createBrowserRouter([
         element: <AppShell />,
         children: [
           { index: true, ...page(() => import("@/features/admin/DashboardPage")) },
+          { path: "buildings", ...page(() => import("@/features/admin/BuildingsAdminPage")) },
           { path: "payments", ...page(() => import("@/features/billing/PaymentsPage")) },
         ],
       },
