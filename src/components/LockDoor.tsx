@@ -1,13 +1,7 @@
 import { RiAlarmWarningLine, RiLockFill, RiLockUnlockFill } from "@remixicon/react";
+import { phaseLabel } from "./lockPhase";
 import { cn } from "@/lib/cn";
 import type { LockPhase } from "@/api/lockSimulator";
-
-export const phaseLabel: Record<LockPhase, string> = {
-  idle: "Locked",
-  opening: "Opening...",
-  open: "Open",
-  timeout: "No response",
-};
 
 export function LockDoor({ number, phase, large }: { number: number; phase: LockPhase; large?: boolean }) {
   const open = phase === "open";

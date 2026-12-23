@@ -10,14 +10,14 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { CardGridSkeleton } from "@/components/ui/Skeleton";
 import { LockDoor } from "@/components/LockDoor";
 import { useLockPhase } from "@/hooks/useLockPhase";
-import { formatDate } from "@/lib/format";
+import { daysUntil, formatDate } from "@/lib/format";
 import { useAuth } from "@/stores/auth";
 
 type Sub = Awaited<ReturnType<typeof listMySubscriptions>>[number];
 
 function LockerCard({ sub }: { sub: Sub }) {
   const phase = useLockPhase(sub.lockerId);
-  const daysLeft = Math.max(0, Math.ceil((new Date(sub.endsAt).getTime() - Date.now()) / 86_400_000));
+  const daysLeft = daysUntil(sub.endsAt);
 
   return (
     <Card className="flex gap-5 p-5">
